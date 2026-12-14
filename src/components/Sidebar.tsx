@@ -2,6 +2,7 @@ import React from 'react';
 import { Activity, BellRing, LayoutGrid, Settings, X } from 'lucide-react';
 import { NavPage } from '../types/energy';
 import { PHASE_COLORS, PHASE_KEYS, PHASE_NAMES } from '../lib/phases';
+import { UokCrestLogo } from './BrandAssets';
 
 interface SidebarProps {
   activePage: NavPage;
@@ -17,15 +18,6 @@ const NAV_ITEMS: { id: NavPage; label: string; icon: React.FC<{ className?: stri
   { id: 'events', label: 'Alarms', icon: BellRing },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
-
-export const PhaseMark: React.FC<{ className?: string }> = ({ className = 'h-7 w-7' }) => (
-  <svg viewBox="0 0 28 28" className={className} aria-hidden="true">
-    <rect width="28" height="28" rx="7" fill="#17181c" />
-    {PHASE_KEYS.map((key, idx) => (
-      <rect key={key} x={7 + idx * 5.5} y={8 + idx * 2} width="3" height={12 - idx * 2} rx="1.5" fill={PHASE_COLORS[key]} />
-    ))}
-  </svg>
-);
 
 export const Sidebar: React.FC<SidebarProps> = ({
   activePage,
@@ -52,7 +44,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       >
         <div className="flex items-center justify-between px-5 pt-5 pb-6">
           <div className="flex items-center gap-2.5">
-            <PhaseMark />
+            <UokCrestLogo className="h-10 w-10 flex-shrink-0" />
             <div className="leading-tight">
               <div className="text-[14px] font-semibold tracking-tight text-ink">Energy Monitor</div>
               <div className="text-[12px] text-muted">University of Kelaniya</div>
